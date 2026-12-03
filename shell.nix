@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { } }:
 with pkgs;
 let
-  hpkgs = haskellPackages;
+  hpkgs = import ./nix/haskell-packages.nix { inherit pkgs; };
   ghcWithDeps = hpkgs.ghcWithPackages (p: with p; [
     aeson
     async

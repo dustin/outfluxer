@@ -9,7 +9,7 @@
       (system:
         let pkgs = nixpkgs.legacyPackages.${system}; in
         {
-          packages.default = pkgs.haskellPackages.callCabal2nix "outfluxer" self { };
+          packages.default = (import ./nix/haskell-packages.nix { inherit pkgs; }).callCabal2nix "outfluxer" self { };
           devShells.default = import ./shell.nix { inherit pkgs; };
         }
       );
